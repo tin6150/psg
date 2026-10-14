@@ -166,6 +166,8 @@ Commands on hw node, which may contain multiple SVM
 
 system node run -node local sysconfig -a 		# sysconfig -a (across multiple SVM)
 
+
+
 node run -node NodeName -command sysstat -c 100 -x 5  	# systat 100 times, at every 5 sec interval
 
 
@@ -183,6 +185,17 @@ aggr show -node NodeName -fields ha-policy
 aggr show -space
 aggr relocation show
 
+# storage shelves, see if there are faults (eg lost Power supplies and failed)
+system node run -node * -command storage show fault
+system health subsystem show
+system health alert show
+
+system controller environment show	# PSU state
+
+sp show		# state of service processor (eg monitor sp reboot, check version)
+
+
+system node show -fields uptime	# this show uptime of the node, not the service processor
 
 </PRE>
 

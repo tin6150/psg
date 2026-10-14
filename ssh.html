@@ -323,7 +323,7 @@ ed25519 is best in 2020.
 ## AES-128 ... ?
 ## AES-256 is better than rsa-2048
 
-linux ssh is very pick nicky now.
+linux/ssh is very pick nicky now.
 If parent dir is world writable, it will not accept the private key and insist on password :(
 It doesn't display error, it just keep on assking for password even when everything seems fine!!!
 
@@ -351,6 +351,17 @@ man page implies this is not generating a brand new key pair, just changing the 
 
 # Rocky 8 with SELinux, this seems to allow sshd to read my ~/.ssh/authorized_keys.
 # how to generalize for all users?
+
+getsebool use_nfs_home_dirs
+sudo setsebool -P use_nfs_home_dirs on
+
+restorecon -R -v ~/.ssh		# restore SELinux Context (to have correct ssh_home_t security label):
+
+
+
+
+things to try:
+
 sudo semanage fcontext -a -t ssh_home_t "/global/home/tin/.ssh(/.*)?"
 sudo restorecon -FRv "/global/home/tin/.ssh"
 sudo systemctl restart sshd
@@ -358,7 +369,6 @@ sudo systemctl restart sshd
 
 
 
-things to try:
 
 sealert -l cc885af0-282b-4727-90f4-50ad040bb26a
 

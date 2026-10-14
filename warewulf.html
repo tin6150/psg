@@ -407,7 +407,9 @@ with KARGS='"console=tty0 console=ttyS1,115200n8"'
 wwsh provision print for kargs sectino need to have "" in them if there is space in it.
 really old wwulf can't handle space even with the quotes.
 
-"console=tty0 console=ttyS1,115200n8"  # this maybe bad, VGA will not have rest of the boot message, and ipmi sol activate should obliviate the need for this.
+"console=tty0 console=ttyS1,115200n8"  # this maybe bad, VGA will not have rest of the boot message (since kernel redirect to serial), 
+but this setting is what send boot message to  ipmi sol activate for messages beyond wwulf pivot/2nd reboot ... ie after getvnfs and reboot.
+using to troubleshoot why don't allow login for ~35 ~40 min after a reboot.  2026.0925
 
 acpi_irq_nobalance
 

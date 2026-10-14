@@ -232,7 +232,7 @@ lfs df -i	  # df on inode usage
 lfs osts		# list object stores
 lfs mdts		# list metadata stores
 lctl
-lctl ping  10.46.8.50 
+lctl ping  10.46.8.50        # "multi-rail: false"  is ok
 lctl lustre_build_version
 lctl device_list
 lctl list_nids			# see if using tcp or ib
@@ -460,6 +460,8 @@ cat /etc/modprobe.d/lustre.conf
 lctl ping 10.6.0.250@o2ib
 lctl ping 10.6.0.250@tcp
 
+lnetctl ping 10.6.0.250@o2ib2 # worked before (after some fix)
+
 lctl ping 10.38.0.250@tcp0
 
 lnet_router_start.sh
@@ -474,6 +476,10 @@ systemctl stop lnet
 lustre_rmmod; depmod -a; systemctl start lnet
 systemctl disable lnet
 
+
+Also, if you want to take a look at LNet router configs more deeply, here's a good reference:
+https://wiki.lustre.org/LNet_Router_Config_Guide
+
 # ps -ef running process? 
 # root      2901     2  0  2025 ?        00:07:27 [lnet_discovery]
 
@@ -485,6 +491,9 @@ arp -a
 
 ibstat
 #?? flint -d /dev/mst/mt4123_pciconf0 -i fw-ConnectX6-rel-20_43_1014-MCX653106A-ECA_Ax-UEFI-14.36.16-FlexBoot-3.7.500.bin burn
+
+
+
 
 </PRE>
 

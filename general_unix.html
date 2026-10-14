@@ -316,6 +316,25 @@ curl has more power than get, especially when need to use POST instead of GET
 </PRE>
 
 <A name="tftp"></A>
+
+
+<H5>tftpd from docker container</H5>
+<PRE>
+
+docker run -it --net host   -v /clusterfs/gretadev/data/tftpboot:/tftpboot   --entrypoint   /usr/sbin/in.tftpd  registry:443/tftpd:main    -L -vvv -s /tftpboot   &
+
+with the -s option, then tftp client don't need to specify full path.  eg works as 
+
+/usr/bin/tftp 10.9.8.5 -c get hello_world.txt
+
+
+if didn't use the -s flag, client would need specify full path as server sees it, eg :
+
+/usr/bin/tftp 10.9.8.5 -c get /tftpboot/hello_world.txt
+
+</PRE>
+
+
 <H5>tftp</H5>
 <PRE>
 

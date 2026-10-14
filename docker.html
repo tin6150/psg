@@ -629,6 +629,20 @@ host                            3333:3000           (blank)                     
 
 </PRE>
 
+
+<A ID="namespace"></A>
+
+
+<PRE>
+cat /etc/sysctl.d/99-greta.conf
+user.max_net_namespaces = 321000
+# net namespace seems to be what fix docker build problem in Rocky 8.10
+
+cat /proc/sys/user/max_net_namespaces	# echo 321000 to the file as temporary test
+cat /proc/sys/user/max_user_namespaces	# user namespace, should be at least 32k or even 100k+
+</PRE>
+
+
 <A ID="iptables"></A>
 <A NAME="behind_iptables"></A>
 <H5>Docker containers behind iptables</H5>

@@ -442,6 +442,13 @@ mlxconfig -d lid-912 set SPLIT_PORT[1..32]=1 # port 1 to 32 as split mode
 
 other things to try:
 
+
+mlxlink -d lid-4 --show_device    # from n5s4 seems to get SN for it.  (though the lid-4 was from nvidia support portal chatbot)
+				# use diff lid-0 lid-1 etc get different info.  are these switch lid?
+ibstat				# use SM lid  for mlxlink
+
+
+
 sudo mst start
 # which create /dev/mst device path
 
@@ -451,6 +458,24 @@ sudo mst start
 # query for current settings:
 sudo mlxconfig -d /dev/mst/mt4123_pciconf0 q | grep -i SPLIT       # q=query, but split_mode is on the swithc, not HBA
 sudo mlxconfig -d /dev/mst/SW_MT54000_EVB-SX-1_L00_lid-0x0001 q    # doc says switch device path could exist under /dev/mst (not for me)
+
+
+sudo ibportstate 6 1	# info on switch "lid 6" port 1
+
+sudo ibportstate 6 75	# info on switch "lid 6" port 75  (cuz of port split, gui show as 37/1)
+
+# port  1/1	--> port 0?
+# port  1/2	--> port 1?
+# port  2/1	--> port 2
+# port  2/2	--> port 3
+# port  3/1	--> port 4
+# port  3/2	--> port 5
+
+# port 37/1	--> port 74
+# port 37/2	--> port 75
+# port 40/1	--> port 80
+# port 40/2	--> port 81?
+
 
 
 </PRE>
@@ -978,6 +1003,14 @@ Some card can only do IB or only Eth, can't be changed?
 
 enp1s0f? are likely the onboard RJ45 ports.
 
+
+</PRE>
+
+mlx util to query cables eg eeprom info, vendor id, serial number, part number, length
+<PRE>
+mst start
+mst cable add
+mlxcables
 
 </PRE>
 

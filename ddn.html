@@ -72,10 +72,14 @@ es_mount --dry-run
 es_mount                    # running es_mount where no HA is running is safe.  exising mount would be skipped.
 
 
+hastatus    # list node (oss) and ost,mdt status.  (t = target, think raid group)
+NOTE: some places show ost by hex (lfs df), other in decimal (hastatus).  so annoying.
+brc-OST006e-osc-ff3f8c8b310aa800  vs   ost0111-brc
+
+
 
 TBD:
 oss13#
-hastatus
 lustre_recovery_status.sh
 es_mount --dry-run
 es_mount --umount

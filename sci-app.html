@@ -293,6 +293,7 @@ mb> ssp							# stepping-stone sampling setting
 mb> ssp	...						# stepping-stone sampling setting
 mb> ss 							# atually start the stepping-stone analysis
 mb> 
+# for embeding into .nex file as execution block, remove "mb>" prefix, and add ; at the end of each command line.  may not allow #comment at the end either.
 </PRE>
 
 MrBayes used single CPU core.  MrBayes MPI vs Beagle...
@@ -509,7 +510,8 @@ wgMLST.
 web based, create auto alignment + categorization. <BR>
 
 <LI> <A HREF="https://github.com/nickp60/EzClermont">EzClermont</A> E coli phylotyping tool (A, B1, B2, C, D, E, F, G) 
-     <BR><TT>singularity pull --name ezclermont     docker://quay.io/biocontainers/ezclermont:0.7.0--pyhdfd78af_0</TT>
+     <BR><TT>singularity pull --name ezclermont0.7  docker://quay.io/biocontainers/ezclermont:0.7.0--pyhdfd78af_0</TT>
+     <BR><TT>singularity pull --name ezclermont     docker://quay.io/biocontainers/ezclermont:1.0.0--pyhdfd78af_0</TT>
 	<PRE>
 	ls *.fasta > ezc.input.lst
 	cat ezc.input.lst | parallel "ezclermont {} 1>> ezclermont.results.tsv  2>> ezclermont.results.log"
