@@ -68,6 +68,10 @@ winget install -e --id Kubernetes.kubectl
 cd .kube
 kubectl --kubeconfig ~/.kube/config_californium_auth.yaml get pods -A
 # didnt work, didn't like some login clause
+kubectl --kubeconfig ~/.kube/config_californium_auth.yaml -oidc-login
+  get-token
+  --browser-command="/mnt/c/Program Files/Google/Chrome/Application/chrome.exe"
+get pods -A
 
 
 </PRE>

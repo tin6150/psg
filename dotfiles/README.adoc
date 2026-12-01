@@ -9,9 +9,17 @@ and it will know how to sym link dot files from home dir to `pwd`
 it comes with some default ignore, the .stow-local-ignore i seeded is actually subset of what it default ignore, but i wanted to seed the file.
 
 
-may not want ssh key here
-but the .ssh/config could be good.  
-not sure how to do that yet.
+
+CAREFUL
+-------
+
+PSG is a public repo.
+maybe having a dedicated private dotfiles is still good.
+but then have to sync two things...
+so the non secure stuff still prefer to put here.
+few places need the .ssh/config file.
+actually that is already here.
+just don't put any of the keys in here for sure!!
 
 
 STOW
@@ -26,5 +34,6 @@ stow .
 // more tricky setup...  files that are inside the .config folder
 
 stow adopt .config/alacrittybackup
+
 
 

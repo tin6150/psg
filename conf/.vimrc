@@ -123,3 +123,10 @@ set paste
 " disable bracked mode paste  # copied from hima
 " https://vimhelp.org/term.txt.html#xterm-bracketed-paste
 set t_BE=
+
+
+" ==== 2026.11.22 kikong6900/dotfiles.git ===
+"set mouse=
+set ttymouse=
+"# disable mouse in text mode vi as don't want mouse click to move w/in the page or get into visual mode
+

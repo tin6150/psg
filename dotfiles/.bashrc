@@ -1090,6 +1090,13 @@ stty sane
 #reset
 
 
+
+# homebrew, on weasel/wsl and bofh24.  might need to add extra check that it is present... ++
+# not really useful in weasel, as k9s also launch firefox bin from wsl and can't get work out the security device thing/MFA/Passkey hurdle.
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+
+
 ################################################################################
 # vim modeline, also see alias `vit`
 # vim:  noexpandtab nosmarttab noautoindent nosmartindent tabstop=4 shiftwidth=4 paste formatoptions-=cro 
+
