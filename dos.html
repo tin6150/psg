@@ -379,6 +379,42 @@ See also <A HREF="vnc.html#XinWin">vnc.html</A>
 </OL>
 
 
+<H1>Windows cli package installer, manager</H1>
+
+
+<PRE>
+cli way to get kubectl :
+
+powershell}
+winget install -e --id Kubernetes.kubectl
+
+
+
+Get the Scoop package manager:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+
+
+# https://k9scli.io/
+# Via scoop
+scoop install k9s
+# Via chocolatey
+choco install k9s
+
+
+# https://radarhq.io/
+
+scoop install git
+scoop bucket add skyhook https://github.com/skyhook-io/scoop-bucket
+scoop install radar-desktop
+radar # this is a GUI program
+PS C:\Users\tin61> radar --kubeconfig .\.kube\config_californium_auth.yaml
+
+#? scoop install radar
+
+</PRE>
+
+
 <H1>Windows/DOS commands</H1>
 
 <H2>

@@ -135,6 +135,7 @@ A sys admin who have been on cryo sleep for 40 years should not be able to wake 
 <PRE>
 
 systemctl status chronyd
+chronyc tracking 
 journalctl -xe
 
 datetimectl stuats	# verbose about system date/time and ntp sync
@@ -4169,8 +4170,13 @@ sudo systemctl enable --now dnf-automatic.timer	           # Rocky 8.10 seems to
 
 systemctl status dnf-automatic.timer	# should have a line "Trigger:" that tell when next run will be.
 
+sudo journalctl -u dnf-automatic.service -f
+
+
 dnf check-update
 dnf-automatic		# no output if there are no updates
+
+dnf history list
 
 
 /var/log/dnf.log		# though manual yum update also write to this log.

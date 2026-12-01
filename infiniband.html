@@ -302,6 +302,8 @@ ibqueryerrors -c -s XmWait
 
 ibcheckerrors -b	# very noisy, from infiniband-diags rpm by Mellanox, /sbin
 
+ibqueryerror | grep Symbol  # each line that show up are likely link/cable that has problem.
+ibqueryerror | grep -B1 SymbolErrorCounter
 
 ibnetdiscover --node-name-map ./fabrics.node-name-map > ibnetdiscover.wName.2022.0218.TXT
 

@@ -115,6 +115,7 @@ cd-hit-est-2d	2 fasta			.txt.clstr
 
 
 
+
 </PRE>
 
 
@@ -678,6 +679,42 @@ snp-sites -cb -o outputfile.aln   inputfile.aln.gz
      https://github.com/tseemann/snippy
 <LI> snippy-vcf_report - look at variants from vcf -- text or html file output
 <LI>
+
+<H2>SeqKit</H2>
+seqkit is a  cli tool to bulk edit fasta file, eg change header lines of contigs.  avail in brew, etc.
+<BR>
+Ref: 
+<A HREF="https://bioinf.shenwei.me/seqkit/usage/#replace">https://bioinf.shenwei.me/seqkit/usage/#replace</A>
+
+<PRE>
+
+# Examples: Adding space to all bases.
+    seqkit replace -p "(.)" -r  '$1 ' -s      
+    seqkit replace -p "(.)" -r "\$1 " -s    # even inside "", need escape $, thus \$1
+                                ^  ^space
+-p : patter string ^...$ is regex for start, end of line.  
+-r : replacement string
+RTFM is input has $.  need to use $$$$
+
+
+
+# Add a suffix
+cat test.fasta | seqkit replace -p $ -r _suffix_
+seqkit replace -p $ -r _suffix_     test.fasta  > testout.fasta
+seqkit replace -p $ -r ' [organism=Escherichia coli]'     test.fasta  > testout.fasta
+#                       ^space
+
+# see number of sequences (configs) in files
+seqkit stats *.fasta
+
+
+
+for file in *.fasta; do
+    seqkit replace -p $ -r _suffix_     test.fasta  > testout.fasta
+done
+
+
+</PRE>
 
 <H2> TBD </H2>
 
